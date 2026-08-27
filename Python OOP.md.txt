@@ -1,0 +1,460 @@
+`Python_OOP.md`
+
+Create **`Python_OOP.md`** and paste:
+
+```markdown
+# Object-Oriented Programming (OOP) in Python
+
+Object-Oriented Programming (OOP) is a programming approach based on **classes and objects**.
+
+OOP helps organize code into reusable and structured components.
+
+The four main principles of OOP are:
+
+- Encapsulation
+- Inheritance
+- Polymorphism
+- Abstraction
+
+---
+
+# 1. Class
+
+A **class** is a blueprint for creating objects.
+
+```python
+class Student:
+    pass
+
+The class keyword is used to create a class.
+
+2. Object
+
+An object is an instance of a class.
+
+class Student:
+    pass
+
+student1 = Student()
+
+print(student1)
+
+Here, Student is the class and student1 is the object.
+
+3. Attributes
+
+Attributes are variables that belong to an object or class.
+
+class Student:
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+student1 = Student("Triveni", 22)
+
+print(student1.name)
+print(student1.age)
+
+Output:
+
+Triveni
+22
+4. Constructor
+
+The __init__() method is a constructor.
+
+It is automatically called when an object is created.
+
+class Student:
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+student1 = Student("Triveni", 22)
+
+The constructor is commonly used to initialize object attributes.
+
+5. self
+
+self refers to the current object.
+
+class Student:
+
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print(self.name)
+
+student1 = Student("Triveni")
+
+student1.display()
+6. Methods
+
+A method is a function defined inside a class.
+
+class Calculator:
+
+    def add(self, a, b):
+        return a + b
+
+calculator = Calculator()
+
+print(calculator.add(10, 20))
+
+Output:
+
+30
+7. Instance Variables
+
+Instance variables belong to individual objects.
+
+class Student:
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+student1 = Student("Triveni", 22)
+student2 = Student("Anu", 21)
+
+print(student1.name)
+print(student2.name)
+
+Each object can have different values.
+
+8. Class Variables
+
+A class variable is shared by all objects of a class.
+
+class Student:
+
+    college = "ABC College"
+
+    def __init__(self, name):
+        self.name = name
+
+student1 = Student("Triveni")
+student2 = Student("Anu")
+
+print(student1.college)
+print(student2.college)
+9. Instance Method
+
+An instance method works with object data.
+
+class Student:
+
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print(self.name)
+
+student = Student("Triveni")
+
+student.display()
+10. Class Method
+
+A class method works with class-level data.
+
+It uses @classmethod.
+
+class Student:
+
+    college = "ABC College"
+
+    @classmethod
+    def change_college(cls, name):
+        cls.college = name
+
+Student.change_college("XYZ College")
+
+print(Student.college)
+11. Static Method
+
+A static method does not depend on object or class data.
+
+It uses @staticmethod.
+
+class Calculator:
+
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(Calculator.add(10, 20))
+12. Encapsulation
+
+Encapsulation means bundling data and methods together and controlling access to data.
+
+Python commonly uses _ and __ naming conventions for protected and private attributes.
+
+class BankAccount:
+
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def get_balance(self):
+        return self.__balance
+
+account = BankAccount(5000)
+
+print(account.get_balance())
+
+The __balance attribute is private by convention through name mangling.
+
+13. Inheritance
+
+Inheritance allows one class to acquire properties and methods from another class.
+
+class Animal:
+
+    def speak(self):
+        print("Animal makes a sound")
+
+
+class Dog(Animal):
+    pass
+
+
+dog = Dog()
+
+dog.speak()
+
+Output:
+
+Animal makes a sound
+
+Here, Dog inherits from Animal.
+
+14. Types of Inheritance
+
+Common types of inheritance include:
+
+Single Inheritance
+Multiple Inheritance
+Multilevel Inheritance
+Hierarchical Inheritance
+Hybrid Inheritance
+Single Inheritance
+class Parent:
+    pass
+
+class Child(Parent):
+    pass
+Multiple Inheritance
+class Father:
+    pass
+
+class Mother:
+    pass
+
+class Child(Father, Mother):
+    pass
+Multilevel Inheritance
+class Grandparent:
+    pass
+
+class Parent(Grandparent):
+    pass
+
+class Child(Parent):
+    pass
+15. Method Overriding
+
+Method overriding occurs when a child class provides its own implementation of a method inherited from the parent class.
+
+class Animal:
+
+    def speak(self):
+        print("Animal sound")
+
+
+class Dog(Animal):
+
+    def speak(self):
+        print("Dog barks")
+
+
+dog = Dog()
+
+dog.speak()
+
+Output:
+
+Dog barks
+16. super()
+
+The super() function is used to access methods or attributes from the parent class.
+
+class Parent:
+
+    def display(self):
+        print("Parent class")
+
+
+class Child(Parent):
+
+    def display(self):
+        super().display()
+        print("Child class")
+
+
+child = Child()
+
+child.display()
+
+Output:
+
+Parent class
+Child class
+17. Polymorphism
+
+Polymorphism means "many forms."
+
+Different classes can have methods with the same name but different behavior.
+
+class Dog:
+
+    def sound(self):
+        print("Bark")
+
+
+class Cat:
+
+    def sound(self):
+        print("Meow")
+
+
+for animal in [Dog(), Cat()]:
+    animal.sound()
+
+Output:
+
+Bark
+Meow
+18. Abstraction
+
+Abstraction means hiding implementation details and showing only the necessary functionality.
+
+Python provides the abc module for creating abstract classes.
+
+from abc import ABC, abstractmethod
+
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+
+
+class Dog(Animal):
+
+    def sound(self):
+        print("Bark")
+
+
+dog = Dog()
+
+dog.sound()
+
+Output:
+
+Bark
+19. Four Main Principles of OOP
+Encapsulation
+
+Protects and controls access to data.
+
+Inheritance
+
+Allows a class to reuse properties and methods from another class.
+
+Polymorphism
+
+Allows the same method name to behave differently for different objects.
+
+Abstraction
+
+Hides unnecessary implementation details.
+
+20. Practical Example
+class Employee:
+
+    company = "ABC Technologies"
+
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def display(self):
+        print("Name:", self.name)
+        print("Salary:", self.salary)
+        print("Company:", self.company)
+
+
+employee = Employee("Triveni", 35000)
+
+employee.display()
+
+Output:
+
+Name: Triveni
+Salary: 35000
+Company: ABC Technologies
+21. OOP Quick Summary
+Class
+↓
+Blueprint for creating objects
+
+Object
+↓
+Instance of a class
+
+Constructor
+↓
+__init__() initializes an object
+
+Method
+↓
+Function inside a class
+
+Encapsulation
+↓
+Controls access to data
+
+Inheritance
+↓
+Reuses code from another class
+
+Polymorphism
+↓
+Same interface, different behavior
+
+Abstraction
+↓
+Hides implementation details
+
+super()
+↓
+Accesses parent class functionality
+22. Important OOP Keywords
+class
+self
+__init__
+@classmethod
+@staticmethod
+super()
+ABC
+@abstractmethod
+23. Conclusion
+
+Object-Oriented Programming is an important programming approach used to build organized, reusable, and maintainable applications.
+
+Understanding classes, objects, constructors, methods, encapsulation, inheritance, polymorphism, and abstraction provides a strong foundation for Python development.
+
+⭐ This file is part of my Python learning journey and focuses on building strong programming fundamentals.
